@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ryan Ding</title>
-    <meta name="description" content="Ryan Ding — Computer Science @ UC Berkeley, AI researcher (NeurIPS, IEEE ICMI), software engineer.">
+    <meta name="description" content="Ryan Ding — Computer Science @ UC Berkeley, co-founder of Combucha and Founder Square, AI researcher (NeurIPS, IEEE ICMI).">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -32,14 +32,14 @@
         <!-- Hero -->
         <section class="hero">
             <h1 class="hero-name"><span id="typedName"></span><span class="cursor" id="cursor"></span></h1>
-            <p class="hero-tagline reveal">Computer Science @ UC Berkeley &middot; AI Researcher &middot; Software Engineer</p>
+            <p class="hero-tagline reveal">Computer Science @ UC Berkeley &middot; Co-founder @ Combucha &middot; AI Researcher</p>
             <blockquote class="hero-quote reveal">"What is the most important step a man can take? It's not the first one, is it? It's the next one. Always the next step."</blockquote>
 
             <div class="stats reveal">
                 <div class="stat"><span class="stat-value">NeurIPS</span><span class="stat-label">2024 acceptance &amp; presentation</span></div>
                 <div class="stat"><span class="stat-value">IEEE ICMI</span><span class="stat-label">2026 first author</span></div>
                 <div class="stat"><span class="stat-value">1st</span><span class="stat-label">NJX &amp; 1435 Capital Hackathon</span></div>
-                <div class="stat"><span class="stat-value">YC</span><span class="stat-label">Startup School '26</span></div>
+                <div class="stat"><span class="stat-value">10+</span><span class="stat-label">new records on 3 open math problems (self-published)</span></div>
             </div>
 
             <div class="social-links reveal" id="socialLinks"></div>
@@ -49,6 +49,43 @@
         <section class="section" id="experience">
             <h2 class="section-title"><span class="section-index">01</span>experience</h2>
             <div class="timeline">
+                <article class="card reveal">
+                    <div class="card-head">
+                        <div>
+                            <h3>Co-Founder</h3>
+                            <p class="org">Combucha</p>
+                        </div>
+                        <div class="meta">
+                            <span>Oct 2026 – Present</span>
+                            <span>Berkeley, CA</span>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>Combucha connects top founders to opportunities through an <strong>iMessage AI agent</strong>. Pre-seed, funded by Lemma (YC F25). Launched November 2026; I split engineering 50/50 with my co-founder (Next.js 16, Postgres + pgvector).</li>
+                        <li>Ran a blind prompt tournament for the agent (5 rounds, 127 cases, 1,800 pairwise judgments across 2 LLMs). The winning prompt beats the production baseline in <strong>74%</strong> of matchups on unseen cases.</li>
+                        <li>Stress-tested the live agent with 609 adversarial cases from 8 parallel prober agents, filing 380 issues. Shipped the phone UI across 28 routes with 774 passing unit tests.</li>
+                        <li>Built a user-model pipeline (adaptive interview, ChatGPT/Claude memory import) that raised the eval score from 0.887 to 0.941 on 24 personas.</li>
+                    </ul>
+                    <div class="tags"><span>Next.js</span><span>Postgres</span><span>pgvector</span><span>LLM evals</span></div>
+                    <a class="project-link" href="https://combucha.app" target="_blank" rel="noopener noreferrer">combucha.app &rarr;</a>
+                </article>
+                <article class="card reveal">
+                    <div class="card-head">
+                        <div>
+                            <h3>Co-Founder</h3>
+                            <p class="org">Founder Square</p>
+                        </div>
+                        <div class="meta">
+                            <span>Sep 2026 – Present</span>
+                            <span>Berkeley, CA</span>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>Co-founded a student-run builder community at Berkeley.</li>
+                        <li>First event, <strong>Agents After Dark Build Night</strong>: 140+ students, 21 teams, $6,000 in prizes from 6 sponsors including 4 YC-backed startups.</li>
+                    </ul>
+                    <a class="project-link" href="https://foundersquare.org" target="_blank" rel="noopener noreferrer">foundersquare.org &rarr;</a>
+                </article>
                 <article class="card reveal">
                     <div class="card-head">
                         <div>
@@ -112,6 +149,10 @@
             <h2 class="section-title"><span class="section-index">02</span>research &amp; publications</h2>
             <div class="pub-list">
                 <div class="pub reveal">
+                    <span class="pub-venue">Open problems 2026</span>
+                    <p>Computer-assisted constructions setting 10+ new records on 3 open problems: the Hadwiger–Nelson problem in 10 dimensions (upper bound 31,213 to 21,609), 5 Van der Waerden number lower bounds, and line packing. Self-published, with code and constructions anyone can re-verify; not peer reviewed. <a href="https://github.com/RyanFDing/math-bounds-2026" target="_blank" rel="noopener noreferrer">code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25269246" target="_blank" rel="noopener noreferrer">DOI</a></p>
+                </div>
+                <div class="pub reveal">
                     <span class="pub-venue">IEEE ICMI 2026</span>
                     <p>First-author paper on multilingual claim verification and translation bias in LLMs.</p>
                 </div>
@@ -134,6 +175,13 @@
         <section class="section" id="projects">
             <h2 class="section-title"><span class="section-index">03</span>projects</h2>
             <div class="grid-2">
+                <article class="card project reveal">
+                    <h3>Shots</h3>
+                    <p class="org">YC Consumer Mobile Hackathon</p>
+                    <p>An iPhone app that organizes your screenshots. Built with a team of 3 in one day: 20k lines of TypeScript, 108 merged PRs, 474 passing tests.</p>
+                    <div class="tags"><span>TypeScript</span><span>Convex</span><span>Azure</span></div>
+                    <a class="project-link" href="https://www.rding.dev/shots/" target="_blank" rel="noopener noreferrer">try it &rarr;</a>
+                </article>
                 <article class="card project reveal">
                     <div class="project-badge">1st Place</div>
                     <h3>GuardLine</h3>
@@ -162,11 +210,11 @@
                 <div class="honor reveal"><span class="honor-title">Pfizer OSA Scholar</span><span class="honor-detail">$12,000</span></div>
                 <div class="honor reveal"><span class="honor-title">PA DECA Scholarship</span><span class="honor-detail">$1,000</span></div>
                 <div class="honor reveal"><span class="honor-title">1600 SAT</span><span class="honor-detail">Perfect score</span></div>
-                <div class="honor reveal"><span class="honor-title">3&times; AIME Qualifier</span><span class="honor-detail">MAA</span></div>
+                <div class="honor reveal"><span class="honor-title">4&times; AIME Qualifier</span><span class="honor-detail">MAA</span></div>
                 <div class="honor reveal"><span class="honor-title">USACO Gold</span><span class="honor-detail">Competitive programming</span></div>
                 <div class="honor reveal"><span class="honor-title">USABO Semifinalist</span><span class="honor-detail">Top 225 &middot; Honorable Mention</span></div>
                 <div class="honor reveal"><span class="honor-title">YC Startup School</span><span class="honor-detail">2026</span></div>
-                <div class="honor reveal"><span class="honor-title">VEX Robotics</span><span class="honor-detail">3&times; Eastern PA skills champion &middot; Worlds qualifier</span></div>
+                <div class="honor reveal"><span class="honor-title">VEX Robotics</span><span class="honor-detail">16th of 100+ at Worlds &middot; 3&times; Eastern PA skills champion</span></div>
             </div>
         </section>
 
