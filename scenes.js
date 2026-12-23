@@ -1,0 +1,13 @@
+// Experience, Research and Contact as drawn film: one clip per chapter, kept on the film clock. A clip that fails to load leaves the older drawn scene showing.
+export function createScenes(box, names, back = 0, q = { dir: "" }, late = 2500) {   // names[i] = scene/<name>.mp4 for chapter i, null = none; the last one plays through once, then repeats from second `back`
+  const N = names.length - 1, begun = {}, v = names.map((n) => { if (!n) return null; const e = document.createElement("video"); e.muted = e.playsInline = true; e.poster = `scene/${n}.jpg`; e.hidden = true; e.setAttribute("aria-hidden", "true"); box.append(e); return e; });
+  const drop = (i) => { v[i]?.remove(); v[i] = null; };
+  const load = (i) => { if (!v[i] || begun[i]) return; begun[i] = true; v[i].preload = "auto"; v[i].src = `scene/${q.dir}${names[i]}.mp4`; };   // streamed, so it starts at once; jumping to a second needs a host that serves byte ranges (GitHub Pages does)
+  v.forEach((e, i) => e?.addEventListener("error", () => drop(i)));
+  setTimeout(() => names.forEach((_, i) => load(i)), late); let tried = 0;    // the title fight loads first
+  return { el: v, has: (i) => !!v[i], run(i, t, playing) {
+    v.forEach((e, j) => { if (e && j !== i && !e.hidden) { e.pause(); e.hidden = true; } }); const e = v[i]; box.hidden = !e; if (!e) return; if (box.dataset.s !== names[i]) box.dataset.s = names[i]; load(i); e.hidden = false; if (!e.readyState) return;
+    const D = e.duration, want = t < D ? t : i === N ? back + ((t - D) % (D - back)) : D - 0.05;
+    if (i === N && playing && e.ended) e.currentTime = back; else if (!e.seeking && Math.abs(e.currentTime - want) > 0.4 && !(i === N && playing && t > D)) e.currentTime = want;
+    if (playing && e.paused && (!e.ended || i === N) && performance.now() - tried > 300) { tried = performance.now(); e.play().catch(() => {}); } else if (!playing && !e.paused) e.pause(); } };
+}

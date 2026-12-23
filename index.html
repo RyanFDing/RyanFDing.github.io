@@ -1,274 +1,387 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ryan Ding</title>
-    <meta name="description" content="Ryan Ding — Computer Science @ UC Berkeley, co-founder of Combucha and Founder Square, AI researcher (NeurIPS, IEEE ICMI).">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryan Ding</title>
+<meta name="description" content="Ryan Ding — Computer Science @ UC Berkeley, co-founder of Combucha and Founder Square, AI researcher (NeurIPS, IEEE ICMI).">
+<meta property="og:title" content="Ryan Ding">
+<meta property="og:description" content="Computer Science @ UC Berkeley. Co-founded Combucha. ML research.">
+<meta property="og:image" content="https://www.rding.dev/reel/poster.jpg">
+<meta property="og:url" content="https://www.rding.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="modulepreload" href="life.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="sky.js">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Yuji Syuku";src:url(fonts/yuji-kanji.woff2) format("woff2");font-display:swap}
+:root{--disp:Anton,Impact,"Arial Narrow",sans-serif;--jp:"Yuji Syuku","Hiragino Mincho ProN",serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--bar:46px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#15110e;overflow:hidden}
+body{font-family:var(--sans);color:#f4ecd8}
+#film{position:fixed;inset:0 0 var(--bar) 0;overflow:hidden;background:#f5e1a9;cursor:pointer}
+.shot{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity}
+#sh1{opacity:1}
+#f3[hidden]{display:none!important}
+#f3{isolation:isolate;background:#15110e url(reel/poster.jpg) 58% 50%/cover}
+#f3 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+#f4 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 60%}
+#f4{background:#2e121a}
+#f4[data-s="research"]{background:#2a1408}
+#f4[data-s="contact"]{background:#efece4}
+#f4 video[hidden],#f4[hidden]{display:none}
+#gl,#f3,#f4,#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* title card */
+.title{position:absolute;left:4vw;right:4vw;bottom:3.2vh;color:#fdf3dc;pointer-events:none;text-shadow:0 1px 3px rgba(12,7,4,.95),0 0 14px rgba(12,7,4,.7)}
+.has-music .title{left:max(4vw,256px)}
+#sh1::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(16,9,6,.34) 34%,rgba(16,9,6,.8) 68%,rgba(16,9,6,.93))}
+#sh1::after{content:"";position:absolute;top:-10vh;right:-7vw;width:23vw;height:74vh;background:radial-gradient(closest-side,rgba(16,9,6,.7) 25%,transparent)}
+.name{font-family:var(--disp);font-weight:400;font-size:clamp(68px,9.4vw,150px);line-height:.92;letter-spacing:.01em;filter:url(#brushText);text-transform:uppercase}
+.tag{margin-top:1vh;font-size:clamp(16px,1.35vw,20px);font-weight:600;line-height:1.4;max-width:60em;text-wrap:balance}
+#proof{opacity:1!important}
+#proof,#hint{margin-top:.3em;font-size:clamp(15px,1.15vw,17px);line-height:1.4;font-weight:600;opacity:0;text-wrap:balance}
+#hint{color:#ffb59c}
+.has-music #hint,.is-paused #hint{visibility:hidden}
+.vert{position:absolute;writing-mode:vertical-rl;font-family:var(--jp);line-height:1;pointer-events:none;filter:url(#brushText)}
+#sh1 .vert{z-index:1;right:2.6vw;top:4vh;font-size:clamp(40px,6.4vh,76px);color:#fdf3dc;text-shadow:0 0 5px rgba(12,7,4,.9),0 0 16px rgba(12,7,4,.7)}
+#sh3 .vert{left:3.5vw;top:6vh;font-size:clamp(44px,7.6vh,92px);color:#7a2414}
+/* credits */
+.roll{position:absolute;top:0;bottom:0;left:59vw;width:min(37vw,540px);overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent)}
+.roll::before{content:none}
+.wash{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 40%,rgba(46,18,26,.1) 48%,rgba(46,18,26,.38) 57%,rgba(46,18,26,.68) 67%,rgba(46,18,26,.84))}
+#sh3 .wash{background:linear-gradient(90deg,transparent 40%,rgba(42,20,8,.1) 48%,rgba(42,20,8,.38) 57%,rgba(42,20,8,.68) 67%,rgba(42,20,8,.84))}
+.credits{position:absolute;left:0;right:0;top:0;padding:0 1.2em;text-align:center;will-change:transform;
+  text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7),0 0 22px rgba(0,0,0,.5)}
+.credits h2{font-family:var(--disp);font-weight:400;font-size:clamp(26px,2.6vw,38px);letter-spacing:.06em;text-transform:uppercase;color:#fff4dc;margin-bottom:1.6em}
+.credits .ent{margin-bottom:2.1em}
+.credits .r{font-size:clamp(15px,1.05vw,16px);letter-spacing:.16em;text-transform:uppercase;color:#f4ecd8;opacity:.92}
+.credits .o{font-size:clamp(19px,1.6vw,24px);font-weight:700;color:#fff;margin:.15em 0}
+.credits .d{font-size:clamp(15px,1.05vw,16px);color:#f4ecd8;line-height:1.45;max-width:26em;margin:0 auto}
+.credits .gap{height:2.4em}
+/* contact */
+.contact{position:absolute;right:5vw;bottom:7vh;padding:5.5vh 4.5vw 5.5vh;color:#f4ecd8;background:#111;opacity:0;visibility:hidden;will-change:opacity,transform;
+  -webkit-mask-image:url(art/swash.svg);mask-image:url(art/swash.svg);-webkit-mask-size:100% 100%;mask-size:100% 100%;cursor:auto}
+.contact .k{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#e9583a}
+.contact a{color:#fff;font-size:clamp(19px,2vw,28px);font-weight:700;text-decoration:none;border-bottom:2px solid #d8361c;display:inline-block;margin:.3em 0 .5em}
+.contact a:hover,.contact a:focus-visible{color:#ffd9cf}
+.contact .row{display:flex;gap:2.4em;flex-wrap:wrap;align-items:flex-end}
+.contact button{font:inherit;font-size:15px;background:none;border:0;color:#f4ecd8;text-decoration:underline;cursor:pointer;padding:0}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(40,25,10,.45))}
+/* bar */
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);display:flex;align-items:stretch;background:#15110e;border-top:1px solid #3a2e22;font-size:13px;z-index:5}
+.bar button,.bar a{font:inherit;color:#e9dfc8;background:none;border:0;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 14px;white-space:nowrap}
+.bar button:focus-visible,.bar a:focus-visible,.contact a:focus-visible,.contact button:focus-visible,#text button:focus-visible{outline:2px solid #e9583a;outline-offset:-2px}
+.chaps{flex:1;display:flex;min-width:0}
+.chap{flex:1;position:relative;letter-spacing:.08em;text-transform:uppercase;border-right:1px solid #3a2e22!important;min-width:0}
+.chap span{overflow:hidden;text-overflow:ellipsis}
+.chap i{position:absolute;left:0;right:0;top:0;height:3px;background:#d8361c;transform:scaleX(0);transform-origin:0 0;will-change:transform}
+.chap.on{color:#fff;background:#231b14}
+#pp{width:72px;font-size:13px}
+#paused{position:fixed;top:14px;right:16px;z-index:4;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(17,17,17,.75);padding:6px 10px;display:none;pointer-events:none}
+.is-paused #paused{display:block}
+/* music: the official upload plays inside a paper record sleeve, always visible while it plays */
+#sleeve{position:fixed;left:16px;bottom:calc(var(--bar) + 16px);z-index:4;width:216px;padding:8px 8px 6px;background:#efe3c4;color:#1b140d;transform:rotate(-1.2deg);box-shadow:0 1px 0 #cbb88a,3px 5px 0 rgba(21,17,14,.55);clip-path:polygon(0 1%,34% 0,71% 1%,100% 0,99% 38%,100% 100%,62% 99%,22% 100%,0 99%)}
+#sleeve[hidden]{display:none}
+#sleeve .yt{width:200px;height:200px;background:#15110e}
+#sleeve iframe{display:block;width:200px;height:200px;border:0}
+#sleeve .now{display:flex;align-items:center;gap:6px;min-height:44px;font-size:13px;line-height:1.25}
+#sleeve .now span{flex:1;min-width:0}
+#sleeve .now b{display:block}
+#sleeve button{font:inherit;font-weight:600;min-height:44px;padding:0 8px;background:none;border:0;color:#7a2414;cursor:pointer;text-decoration:underline}
+#snd[aria-pressed="true"]{color:#ffb39f}
+/* text view */
+#text{position:fixed;inset:0 0 var(--bar) 0;z-index:6;overflow:auto;background:#f3e6c6;color:#1b140d;padding:6vh 6vw 10vh}
+#text[hidden]{display:none}
+#text .in{max-width:680px;margin:0 auto}
+#text h1{font-family:var(--disp);font-weight:400;font-size:56px;line-height:1;text-transform:uppercase}
+#text h2{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:.04em;text-transform:uppercase;margin:1.6em 0 .5em;color:#7a2414}
+#text p,#text li{font-size:17px;line-height:1.55}
+#text ul{list-style:none}
+#text li{padding:.45em 0;border-bottom:1px solid #d9c79c}
+#text li b{display:block}
+#text a{color:#7a2414}
+#text .close{font:inherit;font-size:15px;background:#15110e;color:#f3e6c6;border:0;padding:10px 16px;cursor:pointer;margin-bottom:24px}
+@media (max-width:640px){
+  .title,.has-music .title{left:6vw;right:6vw;bottom:2.4vh}
+  #sh1::after{display:none}
+  #sh1::before{height:44%;background:linear-gradient(transparent,#15110e 26%)}
+  #f3{height:66%;bottom:auto}
+  #f4 video{top:auto;bottom:0;height:56%;object-position:14% 50%;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}   /* the words get the top of a phone, he gets the bottom */
+  .name{font-size:18vw}
+  #sh1 .vert{right:auto;left:3vw;top:2vh;font-size:22px}
+  #sh3 .vert{font-size:44px;left:auto;right:3vw;top:auto;bottom:3vh}
+  .contact{left:4vw;right:4vw;bottom:3vh;padding:22px 22px 24px}
+  #sleeve{left:8px;bottom:calc(var(--bar) + 8px)}
+  .contact{bottom:auto;top:6vh}
+  #snd,#cv-link{flex:1;height:42px;border-left:1px solid #3a2e22}
+  .bar #pp,.bar #snd,.bar #cv-link,.bar #read{padding:0 6px}
+  :root{--bar:88px}
+  .bar{flex-wrap:wrap;font-size:13px}
+  .chaps{order:-1;flex:1 0 100%;height:46px;border-bottom:1px solid #3a2e22}
+  .chap{letter-spacing:.03em;padding:0 2px!important;font-size:12px}
+  #pp{flex:1;height:42px}
+  #read{flex:1;height:42px;border-left:1px solid #3a2e22}
+  .wash{background:linear-gradient(rgba(46,18,26,.8),rgba(46,18,26,.62) 44%,transparent 60%)}
+  #sh3 .wash{background:linear-gradient(rgba(42,20,8,.8),rgba(42,20,8,.62) 48%,transparent 66%)}
+  .roll{left:0;width:auto;right:0;bottom:51%;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 92%,transparent)}
+  .credits h2{margin-bottom:.7em}
+  .credits .ent{margin-bottom:1em}
+  .credits .gap{height:.6em}
+  .credits .d{line-height:1.35}
+}
+/* phones: the player gets its own strip under the film, so it never covers the fighters */
+@media (max-width:640px){
+  .has-music #film{bottom:calc(var(--bar) + 216px)}
+  #sleeve{left:0;right:0;bottom:var(--bar);width:auto;height:216px;display:flex;gap:14px;transform:none;clip-path:none;box-shadow:none}
+  #sleeve .now{flex:1;flex-direction:column;align-items:flex-start;justify-content:center;font-size:16px}
+  #sleeve .now span{flex:none}
+}
+</style>
 </head>
 <body>
-    <div class="overlay" id="overlay"></div>
-    <div class="glow" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="brushText" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.14" numOctaves="3" seed="9" result="s"/>
+    <feColorMatrix in="s" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7 0 0 0 -1.35" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+</svg>
 
-    <header class="topbar">
-        <div class="clock">
-            <span class="time" id="time"></span>
-            <span class="date" id="date"></span>
-        </div>
-        <nav class="nav">
-            <a href="#experience">experience</a>
-            <a href="#research">research</a>
-            <a href="#projects">projects</a>
-            <a href="#honors">honors</a>
-            <a href="#chat">chat</a>
-        </nav>
-    </header>
+<main id="film" aria-label="A one-minute film about Ryan Ding. Space or click pauses.">
+  <canvas id="gl" aria-hidden="true"></canvas><div id="f3" aria-hidden="true"></div><div id="f4" aria-hidden="true" hidden></div><canvas id="cv" aria-hidden="true"></canvas>
+  <section class="shot" id="sh1">
+    <div class="title"><h1 class="name">Ryan Ding</h1><p class="tag" id="tag"></p>
+    <p id="proof">Co-founded Combucha · ML research, <span style="white-space:nowrap">first-author</span> paper at IEEE ICMI 2026</p>
+    <p id="hint">Press anywhere for music</p></div>
+    <p class="vert" lang="ja" aria-hidden="true">日進月歩</p>
+  </section>
 
-    <main>
-        <!-- Hero -->
-        <section class="hero">
-            <h1 class="hero-name"><span id="typedName"></span><span class="cursor" id="cursor"></span></h1>
-            <p class="hero-tagline reveal">Computer Science @ UC Berkeley &middot; Co-founder @ Combucha &middot; AI Researcher</p>
-            <blockquote class="hero-quote reveal">"What is the most important step a man can take? It's not the first one, is it? It's the next one. Always the next step."</blockquote>
+  <section class="shot" id="sh2" aria-hidden="true">
+    <div class="wash"></div>
+    <div class="roll"><div class="credits" id="cr-exp"></div></div>
+  </section>
 
-            <div class="stats reveal">
-                <div class="stat"><span class="stat-value">NeurIPS</span><span class="stat-label">2024 acceptance &amp; presentation</span></div>
-                <div class="stat"><span class="stat-value">IEEE ICMI</span><span class="stat-label">2026 first author</span></div>
-                <div class="stat"><span class="stat-value">1st</span><span class="stat-label">NJX &amp; 1435 Capital Hackathon</span></div>
-                <div class="stat"><span class="stat-value">10+</span><span class="stat-label">new records on 3 open math problems (self-published)</span></div>
-            </div>
+  <section class="shot" id="sh3" aria-hidden="true">
+    <div class="wash"></div>
+    <p class="vert" lang="ja">温故知新</p>
+    <div class="roll"><div class="credits" id="cr-res"></div></div>
+  </section>
 
-            <div class="social-links reveal" id="socialLinks"></div>
-        </section>
+  <section class="shot" id="sh4">
+    <div class="contact" id="contact">
+      <p class="k">Contact</p>
+      <a id="mail" href="mailto:ryanding@berkeley.edu">ryanding@berkeley.edu</a>
+      <div class="row"><a href="assets/Ryan-Ding-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><button type="button" id="again">Play again</button></div>
+    </div>
+  </section>
+  <div class="grain"></div>
+</main>
 
-        <!-- Experience -->
-        <section class="section" id="experience">
-            <h2 class="section-title"><span class="section-index">01</span>experience</h2>
-            <div class="timeline">
-                <article class="card reveal">
-                    <div class="card-head">
-                        <div>
-                            <h3>Co-Founder</h3>
-                            <p class="org">Combucha</p>
-                        </div>
-                        <div class="meta">
-                            <span>Oct 2026 – Present</span>
-                            <span>Berkeley, CA</span>
-                        </div>
-                    </div>
-                    <ul>
-                        <li>Combucha connects top founders to opportunities through an <strong>iMessage AI agent</strong>. Pre-seed, funded by Lemma (YC F25). Launched November 2026; I split engineering 50/50 with my co-founder (Next.js 16, Postgres + pgvector).</li>
-                        <li>Ran a blind prompt tournament for the agent (5 rounds, 127 cases, 1,800 pairwise judgments across 2 LLMs). The winning prompt beats the production baseline in <strong>74%</strong> of matchups on unseen cases.</li>
-                        <li>Stress-tested the live agent with 609 adversarial cases from 8 parallel prober agents, filing 380 issues. Shipped the phone UI across 28 routes with 774 passing unit tests.</li>
-                        <li>Built a user-model pipeline (adaptive interview, ChatGPT/Claude memory import) that raised the eval score from 0.887 to 0.941 on 24 personas.</li>
-                    </ul>
-                    <div class="tags"><span>Next.js</span><span>Postgres</span><span>pgvector</span><span>LLM evals</span></div>
-                    <a class="project-link" href="https://combucha.app" target="_blank" rel="noopener noreferrer">combucha.app &rarr;</a>
-                </article>
-                <article class="card reveal">
-                    <div class="card-head">
-                        <div>
-                            <h3>Co-Founder</h3>
-                            <p class="org">Founder Square</p>
-                        </div>
-                        <div class="meta">
-                            <span>Sep 2026 – Present</span>
-                            <span>Berkeley, CA</span>
-                        </div>
-                    </div>
-                    <ul>
-                        <li>Co-founded a student-run builder community at Berkeley.</li>
-                        <li>First event, <strong>Agents After Dark Build Night</strong>: 140+ students, 21 teams, $6,000 in prizes from 6 sponsors including 4 YC-backed startups.</li>
-                    </ul>
-                    <a class="project-link" href="https://foundersquare.org" target="_blank" rel="noopener noreferrer">foundersquare.org &rarr;</a>
-                </article>
-                <article class="card reveal">
-                    <div class="card-head">
-                        <div>
-                            <h3>Software Engineer</h3>
-                            <p class="org">Dandelion Health Inc.</p>
-                        </div>
-                        <div class="meta">
-                            <span>Jun 2026 – Aug 2026</span>
-                            <span>Remote</span>
-                        </div>
-                    </div>
-                    <ul>
-                        <li>Built the <strong>AHA AI Lab Assessment Platform</strong> with the American Heart Association: interactive tools for exploring model performance across real-world patient cohorts and hospital populations.</li>
-                        <li>Worked on the Go + Kubernetes backend that connects the web portal to multimodal patient data: EHR, clinical notes, medical imaging, and ECG waveforms.</li>
-                        <li>Added fingerprint-based stale-data safeguards, TanStack Query data loading, and Vitest/Playwright integration and e2e tests.</li>
-                    </ul>
-                    <div class="tags"><span>Go</span><span>Kubernetes</span><span>TypeScript</span><span>TanStack Query</span><span>Playwright</span></div>
-                </article>
+<div id="sleeve" role="group" aria-label="Music player" hidden><div class="yt"><div id="ytp"></div></div><div class="now"><span id="trk" aria-live="polite"></span><button id="nxt" type="button">Next</button></div></div>
 
-                <article class="card reveal">
-                    <div class="card-head">
-                        <div>
-                            <h3>AI Researcher</h3>
-                            <p class="org">University of California, Berkeley</p>
-                        </div>
-                        <div class="meta">
-                            <span>Jun 2024 – Present</span>
-                            <span>Remote</span>
-                        </div>
-                    </div>
-                    <ul>
-                        <li>Advised by Berkeley researcher Jonathan Lu.</li>
-                        <li>Tested multilingual LLMs on claim verification across <strong>15 languages</strong>. They underperformed on low-resource languages, which are underrepresented in research and training data.</li>
-                        <li>Proposed a new <strong>Translation Bias</strong> metric, built on COMETKIWI, that scores accuracy and translation quality across languages.</li>
-                    </ul>
-                    <div class="tags"><span>LLMs</span><span>Multilingual NLP</span><span>Evaluation</span></div>
-                </article>
+<div id="paused">Paused</div>
 
-                <article class="card reveal">
-                    <div class="card-head">
-                        <div>
-                            <h3>Research Scholar</h3>
-                            <p class="org">Carnegie Mellon University</p>
-                        </div>
-                        <div class="meta">
-                            <span>Jun 2025 – Aug 2025</span>
-                            <span>Pittsburgh, PA</span>
-                        </div>
-                    </div>
-                    <ul>
-                        <li>Built a Q&amp;A chatbot on Ollama that answers from personalized datasets using RAG.</li>
-                        <li>Worked with Professor Neil Simonetti on an Ultimate Tic-Tac-Toe AI (minimax, alpha-beta pruning, transposition table, parallelized on the Bridges-2 supercomputer) that beats the hardest difficulty of a widely used engine.</li>
-                    </ul>
-                    <div class="tags"><span>RAG</span><span>Ollama</span><span>HPC</span><span>Game AI</span></div>
-                </article>
-            </div>
-        </section>
+<nav class="bar" aria-label="Film controls">
+  <button id="pp" type="button" aria-label="Pause">Pause</button>
+  <div class="chaps">
+    <button class="chap" type="button" data-c="0"><i></i><span>Title</span></button>
+    <button class="chap" type="button" data-c="1"><i></i><span>Experience</span></button>
+    <button class="chap" type="button" data-c="2"><i></i><span>Research</span></button>
+    <button class="chap" type="button" data-c="3"><i></i><span>Contact</span></button>
+  </div>
+  <button id="snd" type="button" aria-pressed="false">Music on</button>
+  <a id="cv-link" href="assets/Ryan-Ding-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <button id="read" type="button">Read as text</button>
+</nav>
 
-        <!-- Research -->
-        <section class="section" id="research">
-            <h2 class="section-title"><span class="section-index">02</span>research &amp; publications</h2>
-            <div class="pub-list">
-                <div class="pub reveal">
-                    <span class="pub-venue">Open problems 2026</span>
-                    <p>Computer-assisted constructions setting 10+ new records on 3 open problems: the Hadwiger–Nelson problem in 10 dimensions (upper bound 31,213 to 21,609), 5 Van der Waerden number lower bounds, and line packing. Self-published, with code and constructions anyone can re-verify; not peer reviewed. <a href="https://github.com/RyanFDing/math-bounds-2026" target="_blank" rel="noopener noreferrer">code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25269246" target="_blank" rel="noopener noreferrer">DOI</a></p>
-                </div>
-                <div class="pub reveal">
-                    <span class="pub-venue">IEEE ICMI 2026</span>
-                    <p>First-author paper on multilingual claim verification and translation bias in LLMs.</p>
-                </div>
-                <div class="pub reveal">
-                    <span class="pub-venue">NeurIPS 2024</span>
-                    <p>2nd Workshop on Attributing Model Behavior at Scale: accepted and presented.</p>
-                </div>
-                <div class="pub reveal">
-                    <span class="pub-venue">NeurIPS</span>
-                    <p>Safe Generative AI Workshop: accepted.</p>
-                </div>
-                <div class="pub reveal">
-                    <span class="pub-venue">SoCalNLP</span>
-                    <p>SoCalNLP Symposium: accepted.</p>
-                </div>
-            </div>
-        </section>
+<div id="text" hidden role="dialog" aria-label="All credits as text"><div class="in">
+  <button class="close" type="button" id="close">Back to the film</button>
+  <div id="textbody"></div>
+</div></div>
 
-        <!-- Projects -->
-        <section class="section" id="projects">
-            <h2 class="section-title"><span class="section-index">03</span>projects</h2>
-            <div class="grid-2">
-                <article class="card project reveal">
-                    <h3>Shots</h3>
-                    <p class="org">YC Consumer Mobile Hackathon</p>
-                    <p>An iPhone app that organizes your screenshots. Built with a team of 3 in one day: 20k lines of TypeScript, 108 merged PRs, 474 passing tests.</p>
-                    <div class="tags"><span>TypeScript</span><span>Convex</span><span>Azure</span></div>
-                    <a class="project-link" href="https://www.rding.dev/shots/" target="_blank" rel="noopener noreferrer">try it &rarr;</a>
-                </article>
-                <article class="card project reveal">
-                    <div class="project-badge">1st Place</div>
-                    <h3>GuardLine</h3>
-                    <p class="org">NJX &amp; 1435 Capital Hackathon</p>
-                    <p>A real-time phone-screening system that routes Twilio calls through an OpenAI Realtime receptionist and a GPT-4o-mini risk classifier, which approves, blocks, or holds AI-driven scam calls.</p>
-                    <p class="muted">Also has a whitelist, multi-round questioning, push alerts, SQLite call logging, and a live security dashboard.</p>
-                    <div class="tags"><span>React</span><span>Node.js</span><span>TypeScript</span><span>Twilio</span></div>
-                </article>
+<script type="module">
+import { createLife } from "./life.js";
+import { createReel } from "./reel.js";
+import { createScenes } from "./scenes.js";
+// either one missing or failing leaves the rest of the film playing
+const [F, S] = await Promise.all(["./figure.js", "./sky.js"].map((u) => Promise.race([import(u), new Promise((r) => setTimeout(r, 6000, null))]).catch((e) => (console.warn(u, e), null)))); // a stalled file costs its layer, never the page
+const createSky = (c) => { try { return S?.createSky(c) ?? null; } catch (e) { console.warn(e); return null; } };
+// ---- every fact below is copied verbatim from build/index.html ----
+const TAG = "Computer Science @ UC Berkeley · Co-founder @ Combucha · AI Researcher";
+const EXP = [
+  ["Co-Founder", "Combucha", "Oct 2026 – Present", "Combucha connects top founders to opportunities through an iMessage AI agent."],
+  ["Co-Founder", "Founder Square", "Sep 2026 – Present", "Co-founded a student-run builder community at Berkeley."],
+  ["Software Engineer", "Dandelion Health Inc.", "Jun 2026 – Aug 2026"],
+  ["AI Researcher", "University of California, Berkeley", "Jun 2024 – Present", "Tested multilingual LLMs on claim verification across 15 languages."],
+  ["Research Scholar", "Carnegie Mellon University", "Jun 2025 – Aug 2025"],
+];
+const RES = [
+  ["IEEE ICMI 2026", "First-author paper on multilingual claim verification and translation bias in LLMs."],
+  ["NeurIPS 2024", "2nd Workshop on Attributing Model Behavior at Scale: accepted and presented."],
+  ["NeurIPS", "Safe Generative AI Workshop: accepted."],
+  ["SoCalNLP", "SoCalNLP Symposium: accepted."],
+  ["Open problems 2026", "10+ new records on 3 open math problems (self-published)"],
+];
+const HON = [
+  ["VEX Robotics", "16th of 100+ at Worlds · 3× Eastern PA skills champion"],
+  ["The Leadership Award", "$11,600"], ["Pfizer OSA Scholar", "$12,000"], ["1st Place", "NJX & 1435 Capital Hackathon"],
+  ["1600 SAT", "Perfect score"], ["4× AIME Qualifier", "MAA"], ["USACO Gold", "Competitive programming"], ["YC Startup School", "2026"],
+];
+const LINK = { "Combucha": "https://combucha.app", "Founder Square": "https://foundersquare.org", "Open problems 2026": "https://github.com/RyanFDing/math-bounds-2026" };   // the addresses on the site this page replaces; shown in Read as text only
+const more = (k) => LINK[k] ? `<br><a href="${LINK[k]}" target="_blank" rel="noopener">${LINK[k].slice(8)}</a>` : "";
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+document.getElementById("tag").textContent = TAG.split(" · ")[0];   // the proof line under it carries Combucha and the research; Read as text keeps the whole line
+document.getElementById("cr-exp").innerHTML = "<h2>Experience</h2>" + EXP.map(([r, o, d, x]) => `<div class="ent"><div class="r">${esc(r)}</div><div class="o">${esc(o)}</div><div class="d">${esc(d)}</div>${x ? `<div class="d">${esc(x)}</div>` : ""}</div>`).join("");
+document.getElementById("cr-res").innerHTML = "<h2>Research</h2>" + RES.map(([o, d]) => `<div class="ent"><div class="o">${esc(o)}</div><div class="d">${esc(d)}</div></div>`).join("") +
+  '<div class="gap"></div><h2>Honors</h2>' + HON.map(([o, d]) => `<div class="ent"><div class="o">${esc(o)}</div><div class="r">${esc(d)}</div></div>`).join("");
+document.getElementById("textbody").innerHTML = `<h1>Ryan Ding</h1><p>${esc(TAG)}</p>` +
+  "<h2>Experience</h2><ul>" + EXP.map(([r, o, d, x]) => `<li><b>${esc(r)}, ${esc(o)}</b>${esc(d)}${x ? "<br>" + esc(x) : ""}${more(o)}</li>`).join("") + "</ul>" +
+  "<h2>Research</h2><ul>" + RES.map(([o, d]) => `<li><b>${esc(o)}</b>${esc(d)}${more(o)}</li>`).join("") + "</ul>" +
+  "<h2>Honors</h2><ul>" + HON.map(([o, d]) => `<li><b>${esc(o)}</b>${esc(d)}</li>`).join("") + "</ul>" +
+  '<h2>Contact</h2><p><a href="mailto:ryanding@berkeley.edu">ryanding@berkeley.edu</a></p><p><a href="assets/Ryan-Ding-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></p><p><a href="https://github.com/RyanFDing" target="_blank" rel="noopener">github.com/RyanFDing</a></p>';
 
-                <article class="card project reveal">
-                    <h3>Ultimate Tic-Tac-Toe AI</h3>
-                    <p class="org">Engine + browser game</p>
-                    <p>Minimax with alpha-beta pruning and transposition-table caching. It beats the highest difficulty of Michael Xing's widely used open-source engine.</p>
-                    <p class="muted">Search runs in parallel on NSF's Bridges-2 supercomputer, scaling from 1 to 256 threads per RM node.</p>
-                    <div class="tags"><span>Java</span><span>JavaScript</span><span>Multithreading</span></div>
-                    <a class="project-link" href="https://ryanfding.github.io/UTTT/" target="_blank" rel="noopener noreferrer">play it in your browser &rarr;</a>
-                </article>
-            </div>
-        </section>
+// ---- music: Samurai Champloo tracks, best rated first, streamed from the official uploads (nothing is copied here) ----
+const TRACKS = [["qYcoJpqCha4", "Aruarian Dance", "Nujabes"], ["fE3tc9-OWA0", "Battlecry", "Nujabes feat. Shing02"], ["crOy_92pmSo", "San Francisco", "Midicronica"], ["UQbcyOxqDFw", "Shiki no Uta", "Minmi"], ["Sww2K8e4Kdk", "Mystline", "Nujabes"], ["3mc1hW_ld1g", "Sincerely", "Tsutchie"]];
+const music = { on: false, i: 0, yt: null, ready: false, bad: 0 };
+const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+function label(msg) { const [, n, a] = TRACKS[music.i]; document.getElementById("trk").innerHTML = msg || `<b>${n}</b>${a}`; }
+// a refused autoplay leaves the YouTube player stuck, so ask the browser first: an audio context only runs unprompted where sound is allowed
+const soundAllowed = new Promise((r) => { try { const a = new AudioContext(); setTimeout(() => { r(a.state === "running"); a.close(); }, 250); } catch { r(false); } });
+function loadYT() {                                              // the player is prepared in the background so the first press is immediate
+  if (window.YT || document.getElementById("ytapi")) return;
+  window.onYouTubeIframeAPIReady = () => { music.yt = new YT.Player("ytp", { host: "https://www.youtube-nocookie.com", width: 200, height: 200, videoId: TRACKS[0][0], playerVars: { playsinline: 1, rel: 0, origin: location.origin }, events: {
+    onReady: () => { music.ready = true; music.yt.setVolume(70); soundAllowed.then((ok) => { if (!paused && (music.on || (ok && wantsMusic()))) music.yt.playVideo(); }); },
+    onStateChange: (e) => { if (e.data === YT.PlayerState.PLAYING) { music.bad = 0; if (!music.on) { if (paused || store("rd.film.music") === "0") return music.yt.pauseVideo(); setMusic(true); } label(); } if (e.data === YT.PlayerState.ENDED) skip(); },
+    onError: () => { if (++music.bad < TRACKS.length) skip(); else label("These tracks will not play here."); } } }); };
+  const s = document.createElement("script"); s.id = "ytapi"; s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => label("YouTube did not load."); document.head.append(s);
+}
+function skip() { music.i = (music.i + 1) % TRACKS.length; label(); if (music.ready) music.on && !paused ? music.yt.loadVideoById(TRACKS[music.i][0]) : music.yt.cueVideoById(TRACKS[music.i][0]); }
+function setMusic(v) {
+  music.on = v; document.body.classList.toggle("has-music", v); store("rd.film.music", v ? "1" : "0"); const b = document.getElementById("snd"); b.setAttribute("aria-pressed", v); b.textContent = v ? "Music off" : "Music on"; document.getElementById("sleeve").hidden = !v; if (anims.length && innerWidth <= 640) build(now());
+  if (v) { loadYT(); label(); if (music.ready && !paused && music.yt.getPlayerState() !== 1) music.yt.getPlayerState() === -1 ? music.yt.loadVideoById(TRACKS[music.i][0]) : music.yt.playVideo(); } else if (music.ready) music.yt.pauseVideo();
+}
 
-        <!-- Honors -->
-        <section class="section" id="honors">
-            <h2 class="section-title"><span class="section-index">04</span>honors &amp; achievements</h2>
-            <div class="honors-grid">
-                <div class="honor reveal"><span class="honor-title">The Leadership Award</span><span class="honor-detail">$11,600</span></div>
-                <div class="honor reveal"><span class="honor-title">Pfizer OSA Scholar</span><span class="honor-detail">$12,000</span></div>
-                <div class="honor reveal"><span class="honor-title">PA DECA Scholarship</span><span class="honor-detail">$1,000</span></div>
-                <div class="honor reveal"><span class="honor-title">1600 SAT</span><span class="honor-detail">Perfect score</span></div>
-                <div class="honor reveal"><span class="honor-title">4&times; AIME Qualifier</span><span class="honor-detail">MAA</span></div>
-                <div class="honor reveal"><span class="honor-title">USACO Gold</span><span class="honor-detail">Competitive programming</span></div>
-                <div class="honor reveal"><span class="honor-title">USABO Semifinalist</span><span class="honor-detail">Top 225 &middot; Honorable Mention</span></div>
-                <div class="honor reveal"><span class="honor-title">YC Startup School</span><span class="honor-detail">2026</span></div>
-                <div class="honor reveal"><span class="honor-title">VEX Robotics</span><span class="honor-detail">16th of 100+ at Worlds &middot; 3&times; Eastern PA skills champion</span></div>
-            </div>
-        </section>
+// ---- timeline: every motion is a Web Animation on transform/opacity, all sharing one clock ----
+const T = 60, CH = [0, 9.5, 28.2, 51];                      // total length, chapter start times (s)
+const SH = [[0, 9.5], [9.5, 28.2], [28.2, 51], [51, T]];    // hard cuts, covered by a brush wipe
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const film = $("#film"), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let anims = [], clock, paused = RM, vw, vh;
+const A = (el, kf, start, dur, o = {}) => { const a = el.animate(kf, { duration: dur * 1000, delay: start * 1000, fill: "both", easing: o.ease || "linear", iterations: o.it || 1 }); anims.push(a); return a; };
+const tr = (x, y = 0) => ({ transform: `translate(${x}px,${y}px)` });
 
-        <!-- Education + Skills -->
-        <section class="section" id="education">
-            <h2 class="section-title"><span class="section-index">05</span>education &amp; skills</h2>
-            <div class="grid-2">
-                <article class="card reveal">
-                    <h3>University of California, Berkeley</h3>
-                    <p class="org">B.A. Computer Science &middot; College of Computing, Data Science, and Society</p>
-                    <p class="label">Coursework</p>
-                    <div class="tags"><span>Discrete Math &amp; Probability</span><span>SICP (CS 61A)</span><span>Foundations of Data Science</span><span>Multivariable Calculus</span><span>Linear Algebra</span><span>Logic</span></div>
-                    <p class="label">Organizations</p>
-                    <div class="tags"><span>Alumni Scholars Program</span></div>
-                    <p class="label">Before Berkeley</p>
-                    <ul class="compact">
-                        <li>Pennsylvania Governor's School for the Sciences @ CMU</li>
-                        <li>Research intern @ Temple University, advised by Prof. Stephen MacNeil</li>
-                        <li>VEX Robotics Team 6121C programmer &middot; varsity squash</li>
-                    </ul>
-                </article>
+function fade(el, a, b, f = 1) {
+  const H = 0;
+  const k = [{ opacity: a <= 0 ? 1 : H, offset: 0 }];
+  if (a > 0) k.push({ opacity: H, offset: a / T }, { opacity: 1, offset: Math.min(1, (a + f) / T) });
+  if (b < T) k.push({ opacity: 1, offset: (b - f) / T }, { opacity: H, offset: b / T });
+  k.push({ opacity: k[k.length - 1].opacity, offset: 1 });
+  A(el, k, 0, T);
+}
+function roll(el, a, b) {                                       // end-credits roll that opens with the first entry readable and closes with the last one still there
+  const box = el.parentElement, h = el.offsetHeight, bh = box.offsetHeight;
+  const phone = vw < 641, from = bh * (phone ? 0.2 : 0.35), to = Math.min(from, bh * (phone ? 0.88 : 0.75) - h), k = [tr(0, from), tr(0, to)];
+  if (phone) k.splice(1, 1, { ...k[0], offset: 0.13 }, { ...k[1], offset: 0.92 }, k[1]);      // short window: rest on the first and the last entry
+  A(el, k, a, b - a);
+}
+function build(t) {
+  anims.forEach((a) => a.cancel()); anims = [];
+  vw = film.clientWidth; vh = film.clientHeight;
+  clock = A($(".bar"), [{ opacity: 1 }, { opacity: 1 }], 0, T);
+  const [s1, s2, s3, s4] = ["#sh1", "#sh2", "#sh3", "#sh4"].map($);
+  [s1, s2, s3, s4].forEach((s, i) => fade(s, SH[i][0], SH[i][1], 0.15));
+  // chapter progress lines
+  $$(".chap i").forEach((el, i) => A(el, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], CH[i], (CH[i + 1] || T) - CH[i]));
 
-                <article class="card reveal">
-                    <h3>Technical Skills</h3>
-                    <p class="label">Languages</p>
-                    <div class="tags"><span>Python</span><span>Java</span><span>TypeScript/JavaScript</span><span>C/C++</span><span>Go</span><span>SQL</span><span>HTML/CSS</span><span>R</span><span>MATLAB</span></div>
-                    <p class="label">Frameworks</p>
-                    <div class="tags"><span>FastAPI</span><span>Flask</span><span>Next.js</span><span>React</span><span>Node.js</span><span>Vite</span><span>Pandas</span><span>NumPy</span><span>scikit-learn</span></div>
-                    <p class="label">Infra &amp; Tools</p>
-                    <div class="tags"><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Azure</span><span>Snowflake</span><span>Linux</span><span>Git</span><span>CUDA</span></div>
-                    <p class="label">Databases</p>
-                    <div class="tags"><span>Redis</span><span>DynamoDB</span><span>SQLite</span></div>
-                </article>
-            </div>
-        </section>
+  A($("#hint"), [{ opacity: 0 }, { opacity: 1 }], 2.2, 0.8);
+  A($("#sh1 .vert"), [{ opacity: 0 }, { opacity: 1 }], 0.6, 0.8);
+  roll($("#cr-exp"), SH[1][0] + 0.2, SH[1][1] - 0.4);
+  roll($("#cr-res"), SH[2][0] + 0.2, SH[2][1] - 0.4);
+  resize();
 
-        <!-- Chat -->
-        <section class="section" id="chat">
-            <h2 class="section-title"><span class="section-index">06</span>chat with me</h2>
-            <div class="chat-card reveal">
-                <div class="chat-container" id="chatContainer"></div>
-                <div class="chat-input-wrapper">
-                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask about my research, projects, Berkeley..." />
-                    <button class="chat-button" id="chatButton">Send</button>
-                </div>
-            </div>
-            <div class="venmo-message" id="venmoMessage">my venmo is <a href="https://venmo.com/u/ryanfding" target="_blank" rel="noopener noreferrer">@ryanfding</a> btw 😛</div>
-        </section>
-    </main>
+  A($("#contact"), [{ opacity: 0, visibility: "hidden", transform: "translateY(16px)" }, { opacity: 1, visibility: "visible", transform: "none" }], CH[3] + 0.5, 0.8, { ease: "ease-out" });
 
-    <footer>
-        <p>&copy; <span id="year"></span> Ryan Ding &middot; <a href="mailto:ryanding@berkeley.edu">ryanding@berkeley.edu</a></p>
-    </footer>
+  setClock(t);
+  clock.onfinish = () => { $("#again").focus({ preventScroll: true }); };
+  mark(t);
+}
+// play() rewinds an animation that has already finished, so finished ones are parked on their last frame instead
+function setClock(t) { for (const x of anims) { x.currentTime = t * 1000; paused || hold || t * 1000 >= x.effect.getComputedTiming().endTime ? x.pause() : x.play(); } }
+const now = () => (clock ? Math.min(T, clock.currentTime / 1000) : 0);
+function mark(t) { const c = CH.filter((x) => x <= t + 0.01).length - 1; $$(".chap").forEach((el, i) => { el.classList.toggle("on", i === c); el.setAttribute("aria-current", i === c ? "step" : "false"); }); }
+function setPaused(p) {
+  paused = p; setClock(now());
+  document.body.classList.toggle("is-paused", p);
+  if (music.on && music.ready) p ? music.yt.pauseVideo() : music.yt.playVideo();
+  $("#pp").textContent = p ? "Play" : "Pause"; $("#pp").setAttribute("aria-label", p ? "Play" : "Pause");
+}
+let hold = false, held = 0;                                    // pressing Title stays on the title: the film clock waits while the picture plays on
+function seek(t) { over = 0; hold = false; held = 0; dirty = true; setClock(t); mark(t); }
 
-    <script src="script.js"></script>
+// ---- the picture: sky (WebGL) under everything else (canvas 2D), both drawn from the film clock ----
+const cv = $("#cv"), ctx = cv.getContext("2d"), sky = createSky($("#gl")), life = createLife();
+const PHRASES = ["p1", "p2", "p3", "p4"];                                         // reel/<name>.mp4; the first always opens
+// the title's drawn fight, always in this order: the wounds build from blow to blow
+const net = navigator.connection, Q = { dir: innerWidth < 641 || net?.saveData || (net && net.effectiveType !== "4g") ? "lite/" : "" };   // phones and slow lines get smaller files of the same films; the fight switches to them too if it ever stalls
+const reel = RM ? null : createReel($("#f3"), PHRASES, Q), scenes = RM ? null : createScenes($("#f4"), [null, "experience", "research", "contact"], 4, Q);
+let dpr = 1, sized = "", over = 0, last = 0, dirty = true, slow = 0, cap = 2;
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, cap); const key = [vw, vh, dpr].join(); dirty = true; if (key === sized) return; sized = key;
+  cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); sky?.resize(vw, vh, dpr); life.resize(vw, vh, dpr);
+}
+const FLAT = ["#f5e1a9", "#e8a767", "#d7a24d", "#f3f0e9"];
+function draw(t, held = 0) {                                              // t runs on past the end, so the last shot never freezes
+  const i = t < CH[1] ? 0 : t < CH[2] ? 1 : t < CH[3] ? 2 : 3, k = vh / 850, port = vw / vh < 0.9;
+  const skyO = [{ scene: "title", wind: 0.8, sun: { x: vw * (port ? 0.66 : 0.66), y: vh * (port ? 0.52 : 0.45), r: Math.min(vh * 0.39, vw * 0.42) } }, { scene: "run", wind: 1.2, horizon: 0.72 }, { scene: "river", wind: 0.8, horizon: 0.52, sun: { x: vw * 0.62, y: vh * 0.24, r: 104 * k } }, { scene: "ink", wind: 0.8, sun: { x: vw * 0.77, y: vh * 0.3, r: 138 * k } }][i];
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
+  const film0 = i === 0, drawn = scenes?.has(i); $("#f3").hidden = !film0; if (film0 || drawn) ctx.clearRect(0, 0, vw, vh);
+  else if (sky) { ctx.clearRect(0, 0, vw, vh); sky.render(t + held, { ...skyO, k }); } else { ctx.fillStyle = FLAT[i]; ctx.fillRect(0, 0, vw, vh); if (skyO.sun) { ctx.fillStyle = "#dd4420"; ctx.beginPath(); ctx.arc(skyO.sun.x, skyO.sun.y, skyO.sun.r, 0, 7); ctx.fill(); } }
+  if (film0 || drawn) return wipes(t); if (i === 1) life.run(ctx, t, F); else if (i === 2) life.river(ctx, t, F, (t - CH[2]) / (CH[3] - CH[2])); else life.ink(ctx, t, F, t);
+  life.paper(ctx); wipes(t);
+}
+function wipes(t) {
+  for (const c of CH.slice(1)) { const u = (t - c + 0.22) / 0.5; if (u <= 0 || u >= 1) continue; // brush wipe over each cut
+    const a = Math.min(1, u * 2.1), b = Math.max(0, u * 2.1 - 1.1); ctx.fillStyle = "#15110e"; ctx.beginPath(); const n = 26; for (let j = 0; j <= n; j++) ctx.lineTo(vw * 1.15 - a * vw * 1.4 + 60 * Math.sin(j * 2.3) + 30 * Math.sin(j * 5.1), (j / n) * vh); for (let j = n; j >= 0; j--) ctx.lineTo(vw * 1.15 - b * vw * 1.4 + 70 * Math.sin(j * 1.9 + 2) + 30 * Math.sin(j * 4.7), (j / n) * vh); ctx.fill(); }
+}
+function frame(ms) {
+  requestAnimationFrame(frame); if (!clock) return;
+  const dt = Math.min(0.1, (ms - last) / 1000); last = ms; const t = now(); over = t >= T ? over + (paused ? 0 : dt) : 0;
+  if (hold && !paused) held += dt;
+  reel?.run(!paused && t < CH[1]); const ch = CH.filter((x) => x <= t).length - 1; scenes?.run(ch, t + over - CH[ch], !paused);
+  if (paused && !dirty) return; dirty = false; draw(t + over, held);
+  if (!paused && !document.hidden) { slow = dt > 0.04 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 50 && cap > 1) { cap -= 0.5; slow = 0; resize(); } } // a struggling laptop drops resolution, not frames; a steady 30 fps is a battery saver, not a struggle
+}
+requestAnimationFrame(frame);
+if (!RM) loadYT();
+window.__film = { life, F, music, draw, seek, reel, scenes, get cap() { return cap; } };
+
+document.getElementById("snd").onclick = (e) => { setMusic(!music.on); if (e.detail) e.currentTarget.blur(); };
+document.getElementById("nxt").onclick = skip;
+// music starts on its own where the browser allows sound; where it refuses, the first press or key anywhere starts it, and after that a press on the film pauses
+const wantsMusic = () => !music.on && store("rd.film.music") !== "0" && !paused;
+addEventListener("click", (e) => { if (wantsMusic() && !film.contains(e.target) && !e.target.closest("#snd,#pp,#read,#close,a")) setMusic(true); }, true);
+addEventListener("keydown", (e) => { if (wantsMusic() && !e.metaKey && !e.ctrlKey && !e.altKey && $("#text").hidden && !/^(Space|Tab|Escape|Shift|Arrow)/.test(e.code) && !e.target.closest("#snd,#pp,#read")) setMusic(true); }, true);
+film.addEventListener("click", (e) => { if (e.target.closest("a,button")) return; wantsMusic() ? setMusic(true) : setPaused(!paused); });
+addEventListener("keydown", (e) => {
+  if (!$("#text").hidden) { if (e.key === "Escape") closeText(); return; }
+  if (e.code === "Space" && !e.target.closest("a,button")) { e.preventDefault(); setPaused(!paused); }
+});
+// mouse clicks drop focus so the next Space press pauses the film instead of re-pressing the button
+$("#pp").onclick = (e) => { setPaused(!paused); if (e.detail) e.currentTarget.blur(); };
+$$(".chap").forEach((el) => (el.onclick = (e) => { const c = +el.dataset.c; if (!$("#text").hidden) closeText(); seek(CH[c] + (paused ? [2, 6, 6, 2][c] : 0)); if (c === 0) { hold = true; setClock(4); } if (e.detail) el.blur(); }));
+$("#again").onclick = () => { seek(0); setPaused(false); };
+let wasPaused = false;
+const openText = () => { wasPaused = paused; setPaused(true); $("#text").hidden = false; $("#close").focus(); };
+const closeText = () => { $("#text").hidden = true; if (!wasPaused && !RM) setPaused(false); $("#read").focus(); };
+$("#read").onclick = openText; $("#close").onclick = closeText;
+setInterval(() => !paused && mark(now()), 500);
+
+// first frame paints shot 1 straight from HTML/CSS; the timeline starts on the frame after
+requestAnimationFrame(() => requestAnimationFrame(() => { build(0); setPaused(paused); }));
+if (RM) openText();
+document.fonts.ready.then(() => build(now()));                 // credits heights change once Anton loads
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => build(now()), 150); });
+</script>
 </body>
-</html>
