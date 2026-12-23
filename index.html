@@ -324,8 +324,8 @@ function seek(t) { over = 0; hold = false; held = 0; dirty = true; setClock(t); 
 const cv = $("#cv"), ctx = cv.getContext("2d"), sky = createSky($("#gl")), life = createLife();
 const PHRASES = ["p1", "p2", "p3", "p4"];                                         // reel/<name>.mp4; the first always opens
 // the title's drawn fight, always in this order: the wounds build from blow to blow
-const net = navigator.connection, Q = { dir: innerWidth < 641 || net?.saveData || (net && net.effectiveType !== "4g") ? "lite/" : "" };   // phones and slow lines get smaller files of the same films; the fight switches to them too if it ever stalls
-const reel = RM ? null : createReel($("#f3"), PHRASES, Q), scenes = RM ? null : createScenes($("#f4"), [null, "experience", "research", "contact"], 4, Q);
+const net = navigator.connection, Q = { dir: innerWidth < 641 || net?.saveData || (net && net.effectiveType !== "4g") ? "lite/" : "" };   // phones and slow lines get smaller files of the same films; any film that stalls switches to them too
+const reel = RM ? null : createReel($("#f3"), PHRASES, Q), scenes = RM ? null : createScenes($("#f4"), [null, "experience", "research", "contact"], 4, Q, () => reel.loading);
 let dpr = 1, sized = "", over = 0, last = 0, dirty = true, slow = 0, cap = 2;
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, cap); const key = [vw, vh, dpr].join(); dirty = true; if (key === sized) return; sized = key;
