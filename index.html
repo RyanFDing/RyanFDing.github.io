@@ -10,7 +10,13 @@
 <meta property="og:image" content="https://www.rding.dev/reel/poster.jpg">
 <meta property="og:url" content="https://www.rding.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="modulepreload" href="life.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="sky.js">
+<script>
+// The first film is asked for before anything else. Phones and slow lines get smaller files of the same films. AV1 holds the same picture in fewer bytes, so it is used where the device has a chip for it; everything else gets h264.
+const net = navigator.connection, RM = matchMedia("(prefers-reduced-motion: reduce)").matches, Q = { dir: innerWidth < 641 || net?.saveData || (net && net.effectiveType !== "4g") ? "lite/" : "", ext: ".mp4" };
+const first = RM ? null : Promise.resolve(navigator.mediaCapabilities?.decodingInfo({ type: "file", video: { contentType: 'video/mp4; codecs="av01.0.09M.10"', width: 1920, height: 1080, bitrate: 1.2e7, framerate: 60 } })).then((d) => d?.supported && d.smooth && d.powerEfficient, () => false).then((ok) => {
+  if (ok) Q.ext = ".av1.mp4"; const e = document.createElement("video"); e.muted = e.playsInline = true; e.preload = "auto"; e.src = `reel/${Q.dir}p1${Q.ext}`; return e; });
+</script>
+<link rel="modulepreload" href="reel.js"><link rel="modulepreload" href="scenes.js"><link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://www.youtube-nocookie.com">
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton-latin.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Yuji Syuku";src:url(fonts/yuji-kanji.woff2) format("woff2");font-display:swap}
@@ -22,7 +28,7 @@ body{font-family:var(--sans);color:#f4ecd8}
 .shot{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity}
 #sh1{opacity:1}
 #f3[hidden]{display:none!important}
-#f3{isolation:isolate;background:#15110e url(reel/poster.jpg) 58% 50%/cover}
+#f3{isolation:isolate;background:#15110e url(reel/poster.jpg) 58% 50%/cover;background-image:image-set(url(reel/poster.avif) type("image/avif"),url(reel/poster.jpg) type("image/jpeg"))}
 #f3 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
 #f4 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 60%}
 #f4{background:#2e121a}
@@ -30,6 +36,7 @@ body{font-family:var(--sans);color:#f4ecd8}
 #f4[data-s="contact"]{background:#efece4}
 #f4 video[hidden],#f4[hidden]{display:none}
 #gl,#f3,#f4,#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl[hidden],#cv[hidden]{display:none}
 /* title card */
 .title{position:absolute;left:4vw;right:4vw;bottom:3.2vh;color:#fdf3dc;pointer-events:none;text-shadow:0 1px 3px rgba(12,7,4,.95),0 0 14px rgba(12,7,4,.7)}
 .has-music .title{left:max(4vw,256px)}
@@ -40,7 +47,7 @@ body{font-family:var(--sans);color:#f4ecd8}
 #proof{opacity:1!important}
 #proof,#hint{margin-top:.3em;font-size:clamp(15px,1.15vw,17px);line-height:1.4;font-weight:600;opacity:0;text-wrap:balance}
 #hint{color:#ffb59c}
-.has-music #hint,.is-paused #hint{visibility:hidden}
+.is-loud #hint,.is-paused #hint{visibility:hidden}
 .vert{position:absolute;writing-mode:vertical-rl;font-family:var(--jp);line-height:1;pointer-events:none;filter:url(#brushText)}
 #sh1 .vert{z-index:1;right:2.6vw;top:4vh;font-size:clamp(40px,6.4vh,76px);color:#fdf3dc;text-shadow:0 0 5px rgba(12,7,4,.9),0 0 16px rgba(12,7,4,.7)}
 #sh3 .vert{left:3.5vw;top:6vh;font-size:clamp(44px,7.6vh,92px);color:#7a2414}
@@ -66,7 +73,7 @@ body{font-family:var(--sans);color:#f4ecd8}
 .contact a:hover,.contact a:focus-visible{color:#ffd9cf}
 .contact .row{display:flex;gap:2.4em;flex-wrap:wrap;align-items:flex-end}
 .contact button{font:inherit;font-size:15px;background:none;border:0;color:#f4ecd8;text-decoration:underline;cursor:pointer;padding:0}
-.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(40,25,10,.45))}
+.grain{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.2))}
 /* bar */
 .bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);display:flex;align-items:stretch;background:#15110e;border-top:1px solid #3a2e22;font-size:13px;z-index:5}
 .bar button,.bar a{font:inherit;color:#e9dfc8;background:none;border:0;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 14px;white-space:nowrap}
@@ -81,7 +88,7 @@ body{font-family:var(--sans);color:#f4ecd8}
 .is-paused #paused{display:block}
 /* music: the official upload plays inside a paper record sleeve, always visible while it plays */
 #sleeve{position:fixed;left:16px;bottom:calc(var(--bar) + 16px);z-index:4;width:216px;padding:8px 8px 6px;background:#efe3c4;color:#1b140d;transform:rotate(-1.2deg);box-shadow:0 1px 0 #cbb88a,3px 5px 0 rgba(21,17,14,.55);clip-path:polygon(0 1%,34% 0,71% 1%,100% 0,99% 38%,100% 100%,62% 99%,22% 100%,0 99%)}
-#sleeve[hidden]{display:none}
+body:not(.has-music) #sleeve{display:none}
 #sleeve .yt{width:200px;height:200px;background:#15110e}
 #sleeve iframe{display:block;width:200px;height:200px;border:0}
 #sleeve .now{display:flex;align-items:center;gap:6px;min-height:44px;font-size:13px;line-height:1.25}
@@ -139,6 +146,11 @@ body{font-family:var(--sans);color:#f4ecd8}
 </style>
 </head>
 <body>
+<script>
+// Every visit starts with the record out. Music off lasts until this tab is closed.
+let off = false; try { off = sessionStorage.getItem("rd.music") === "0"; } catch {}
+if (!off && !RM) document.body.className = "has-music";
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="brushText" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n"/>
@@ -179,7 +191,7 @@ body{font-family:var(--sans);color:#f4ecd8}
   <div class="grain"></div>
 </main>
 
-<div id="sleeve" role="group" aria-label="Music player" hidden><div class="yt"><div id="ytp"></div></div><div class="now"><span id="trk" aria-live="polite"></span><button id="nxt" type="button">Next</button></div></div>
+<div id="sleeve" role="group" aria-label="Music player"><div class="yt"><div id="ytp"></div></div><div class="now"><span id="trk" aria-live="polite"></span><button id="nxt" type="button">Next</button></div></div>
 
 <div id="paused">Paused</div>
 
@@ -191,7 +203,7 @@ body{font-family:var(--sans);color:#f4ecd8}
     <button class="chap" type="button" data-c="2"><i></i><span>Research</span></button>
     <button class="chap" type="button" data-c="3"><i></i><span>Contact</span></button>
   </div>
-  <button id="snd" type="button" aria-pressed="false">Music on</button>
+  <button id="snd" type="button" aria-pressed="false">Play music</button>
   <a id="cv-link" href="assets/Ryan-Ding-Resume.pdf" target="_blank" rel="noopener">Resume</a>
   <button id="read" type="button">Read as text</button>
 </nav>
@@ -202,12 +214,8 @@ body{font-family:var(--sans);color:#f4ecd8}
 </div></div>
 
 <script type="module">
-import { createLife } from "./life.js";
 import { createReel, createStore } from "./reel.js";
 import { createScenes } from "./scenes.js";
-// either one missing or failing leaves the rest of the film playing
-const [F, S] = await Promise.all(["./figure.js", "./sky.js"].map((u) => Promise.race([import(u), new Promise((r) => setTimeout(r, 6000, null))]).catch((e) => (console.warn(u, e), null)))); // a stalled file costs its layer, never the page
-const createSky = (c) => { try { return S?.createSky(c) ?? null; } catch (e) { console.warn(e); return null; } };
 // ---- every fact below is copied verbatim from build/index.html ----
 const TAG = "Computer Science @ UC Berkeley · Co-founder @ Combucha · AI Researcher";
 const EXP = [
@@ -244,30 +252,42 @@ document.getElementById("textbody").innerHTML = `<h1>Ryan Ding</h1><p>${esc(TAG)
 
 // ---- music: Samurai Champloo tracks, best rated first, streamed from the official uploads (nothing is copied here) ----
 const TRACKS = [["qYcoJpqCha4", "Aruarian Dance", "Nujabes"], ["fE3tc9-OWA0", "Battlecry", "Nujabes feat. Shing02"], ["crOy_92pmSo", "San Francisco", "Midicronica"], ["UQbcyOxqDFw", "Shiki no Uta", "Minmi"], ["Sww2K8e4Kdk", "Mystline", "Nujabes"], ["3mc1hW_ld1g", "Sincerely", "Tsutchie"]];
-const music = { on: false, i: 0, yt: null, ready: false, bad: 0 };
-const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
-function label(msg) { const [, n, a] = TRACKS[music.i]; document.getElementById("trk").innerHTML = msg || `<b>${n}</b>${a}`; }
-// a refused autoplay leaves the YouTube player stuck, so ask the browser first: an audio context only runs unprompted where sound is allowed
-const soundAllowed = new Promise((r) => { try { const a = new AudioContext(); setTimeout(() => { r(a.state === "running"); a.close(); }, 250); } catch { r(false); } });
-function loadYT() {                                              // the player is prepared in the background so the first press is immediate
+// Browsers hold sound back until the visitor has pressed something, unless they let this site play it. So the record starts at once without sound, and turns up the moment sound is allowed: straight away where it is, otherwise on the first press or key.
+const music = { on: document.body.classList.contains("has-music"), loud: false, i: 0, yt: null, ready: false, bad: 0, refused: false };
+function label(msg) { const [, n, a] = TRACKS[music.i]; document.getElementById("trk").innerHTML = msg || `<b>${n}</b>${!music.loud ? (music.refused ? "Press the record for music" : "Press anywhere for music") : music.ready ? a : "Starting music"}`; }
+label();
+function loadYT() {
   if (window.YT || document.getElementById("ytapi")) return;
-  window.onYouTubeIframeAPIReady = () => { music.yt = new YT.Player("ytp", { host: "https://www.youtube-nocookie.com", width: 200, height: 200, videoId: TRACKS[0][0], playerVars: { playsinline: 1, rel: 0, origin: location.origin }, events: {
-    onReady: () => { music.ready = true; music.yt.setVolume(70); soundAllowed.then((ok) => { if (!paused && (music.on || (ok && wantsMusic()))) music.yt.playVideo(); }); },
-    onStateChange: (e) => { if (e.data === YT.PlayerState.PLAYING) { music.bad = 0; if (!music.on) { if (paused || store("rd.film.music") === "0") return music.yt.pauseVideo(); setMusic(true); } label(); } if (e.data === YT.PlayerState.ENDED) skip(); },
+  window.onYouTubeIframeAPIReady = () => { music.yt = new YT.Player("ytp", { host: "https://www.youtube-nocookie.com", width: 200, height: 200, videoId: TRACKS[music.i][0], playerVars: { autoplay: music.on && !paused ? 1 : 0, mute: 1, playsinline: 1, rel: 0, origin: location.origin }, events: {
+    onReady: () => { music.ready = true; music.yt.setVolume(70); if (music.loud) { music.yt.unMute(); check(); label(); } music.on && !paused ? music.yt.playVideo() : music.yt.pauseVideo(); },
+    onStateChange: ({ data: s }) => {
+      if (s === YT.PlayerState.PLAYING) { music.bad = 0; if (!music.on || paused) return music.yt.pauseVideo(); label(); }
+      if (s === YT.PlayerState.PAUSED && music.on && !music.loud && !paused && !document.hidden) turnUp();   // a press on the silent record itself
+      if (s === YT.PlayerState.ENDED) skip(); },
     onError: () => { if (++music.bad < TRACKS.length) skip(); else label("These tracks will not play here."); } } }); };
-  const s = document.createElement("script"); s.id = "ytapi"; s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => label("YouTube did not load."); document.head.append(s);
+  const s = document.createElement("script"); s.id = "ytapi"; s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => { music.on = music.loud = false; showMusic(); label("YouTube did not load."); }; document.head.append(s);
 }
 function skip() { music.i = (music.i + 1) % TRACKS.length; label(); if (music.ready) music.on && !paused ? music.yt.loadVideoById(TRACKS[music.i][0]) : music.yt.cueVideoById(TRACKS[music.i][0]); }
+function showMusic() {
+  const c = document.body.classList, was = c.contains("has-music"), b = document.getElementById("snd"), v = music.on && music.loud; c.toggle("has-music", music.on); c.toggle("is-loud", v);
+  b.setAttribute("aria-pressed", v); b.textContent = v ? "Music off" : "Play music"; label(); if (was !== music.on && anims.length && innerWidth <= 640) build(now());
+}
+// some browsers (iPhones above all) take the sound back and stop the player: then only a press on the player itself starts it, so say that and leave its own play button showing
+function check() { setTimeout(() => { if (music.on && music.loud && !paused && !document.hidden && [YT.PlayerState.PAUSED, YT.PlayerState.CUED].includes(music.yt.getPlayerState())) { music.loud = false; music.refused = true; showMusic(); } }, 1000); }
+function turnUp() {
+  if (!music.on || music.loud || music.refused) return; music.loud = true; showMusic();
+  if (music.ready) { check(); music.yt.unMute(); if (!paused && music.yt.getPlayerState() !== 1) music.yt.playVideo(); }
+}
 function setMusic(v) {
-  music.on = v; document.body.classList.toggle("has-music", v); store("rd.film.music", v ? "1" : "0"); const b = document.getElementById("snd"); b.setAttribute("aria-pressed", v); b.textContent = v ? "Music off" : "Music on"; document.getElementById("sleeve").hidden = !v; if (anims.length && innerWidth <= 640) build(now());
-  if (v) { loadYT(); label(); if (music.ready && !paused && music.yt.getPlayerState() !== 1) music.yt.getPlayerState() === -1 ? music.yt.loadVideoById(TRACKS[music.i][0]) : music.yt.playVideo(); } else if (music.ready) music.yt.pauseVideo();
+  music.on = v; music.loud = music.refused = false; try { sessionStorage.setItem("rd.music", v ? "1" : "0"); } catch {}
+  if (v) { loadYT(); turnUp(); } else { showMusic(); if (music.ready) music.yt.pauseVideo(); }
 }
 
 // ---- timeline: every motion is a Web Animation on transform/opacity, all sharing one clock ----
 const T = 60, CH = [0, 9.5, 28.2, 51];                      // total length, chapter start times (s)
 const SH = [[0, 9.5], [9.5, 28.2], [28.2, 51], [51, T]];    // hard cuts, covered by a brush wipe
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-const film = $("#film"), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const film = $("#film");
 let anims = [], clock, paused = RM, vw, vh;
 const A = (el, kf, start, dur, o = {}) => { const a = el.animate(kf, { duration: dur * 1000, delay: start * 1000, fill: "both", easing: o.ease || "linear", iterations: o.it || 1 }); anims.push(a); return a; };
 const tr = (x, y = 0) => ({ transform: `translate(${x}px,${y}px)` });
@@ -315,31 +335,36 @@ function setPaused(p) {
   paused = p; setClock(now());
   document.body.classList.toggle("is-paused", p);
   if (music.on && music.ready) p ? music.yt.pauseVideo() : music.yt.playVideo();
+  if (!p && navigator.userActivation?.hasBeenActive) turnUp();
   $("#pp").textContent = p ? "Play" : "Pause"; $("#pp").setAttribute("aria-label", p ? "Play" : "Pause");
 }
 let hold = false, held = 0;                                    // pressing Title stays on the title: the film clock waits while the picture plays on
 function seek(t) { over = 0; hold = false; held = 0; dirty = true; setClock(t); mark(t); }
 
 // ---- the picture: sky (WebGL) under everything else (canvas 2D), both drawn from the film clock ----
-const cv = $("#cv"), ctx = cv.getContext("2d"), sky = createSky($("#gl")), life = createLife();
+const cv = $("#cv"), ctx = cv.getContext("2d");
+// The older drawn scenes stand in where a film is missing or motion is turned off, so their code is only fetched then. A stalled file costs its layer, never the page.
+let F = null, sky = null, life = null, old = null;
+const older = () => (old ??= Promise.all(["./figure.js", "./sky.js", "./life.js"].map((u) => Promise.race([import(u), new Promise((r) => setTimeout(r, 6000, null))]).catch((e) => (console.warn(u, e), null)))).then(([f, s, l]) => { F = f; life = l?.createLife() ?? null; try { sky = s?.createSky($("#gl")) ?? null; } catch (e) { console.warn(e); } sized = ""; resize(); }));
 const PHRASES = ["p1", "p2", "p3", "p4"];                                         // reel/<name>.mp4; the first always opens
 // the title's drawn fight, always in this order: the wounds build from blow to blow
-const net = navigator.connection, Q = { dir: innerWidth < 641 || net?.saveData || (net && net.effectiveType !== "4g") ? "lite/" : "" };   // phones and slow lines get smaller files of the same films; any film that stalls switches to them too
 const SCENES = [null, "experience", "research", "contact"], films = RM ? null : createStore(Q, [...PHRASES.slice(2).map((n) => "reel/" + n), ...SCENES.slice(1).map((n) => "scene/" + n)], () => !reel.loading && !scenes.loading);
-const reel = RM ? null : createReel($("#f3"), PHRASES, films), scenes = RM ? null : createScenes($("#f4"), SCENES, 4, films);
+const reel = RM ? null : createReel($("#f3"), PHRASES, films, await first, () => { if (music.on) loadYT(); }), scenes = RM ? null : createScenes($("#f4"), SCENES, 4, films);
 let dpr = 1, sized = "", over = 0, last = 0, dirty = true, slow = 0, cap = 2;
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, cap); const key = [vw, vh, dpr].join(); dirty = true; if (key === sized) return; sized = key;
-  cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); sky?.resize(vw, vh, dpr); life.resize(vw, vh, dpr);
+  cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); sky?.resize(vw, vh, dpr); life?.resize(vw, vh, dpr);
 }
 const FLAT = ["#f5e1a9", "#e8a767", "#d7a24d", "#f3f0e9"];
 function draw(t, held = 0) {                                              // t runs on past the end, so the last shot never freezes
   const i = t < CH[1] ? 0 : t < CH[2] ? 1 : t < CH[3] ? 2 : 3, k = vh / 850, port = vw / vh < 0.9;
   const skyO = [{ scene: "title", wind: 0.8, sun: { x: vw * (port ? 0.66 : 0.66), y: vh * (port ? 0.52 : 0.45), r: Math.min(vh * 0.39, vw * 0.42) } }, { scene: "run", wind: 1.2, horizon: 0.72 }, { scene: "river", wind: 0.8, horizon: 0.52, sun: { x: vw * 0.62, y: vh * 0.24, r: 104 * k } }, { scene: "ink", wind: 0.8, sun: { x: vw * 0.77, y: vh * 0.3, r: 138 * k } }][i];
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
-  const film0 = i === 0, drawn = scenes?.has(i); $("#f3").hidden = !film0; if (film0 || drawn) ctx.clearRect(0, 0, vw, vh);
+  const film0 = i === 0, drawn = film0 || scenes?.has(i), wipe = CH.slice(1).some((c) => t > c - 0.22 && t < c + 0.28); $("#f3").hidden = !film0; $("#gl").hidden = drawn;
+  if ((cv.hidden = drawn && !wipe)) return;                      // while a film plays there is nothing to paint over it, and an idle full-screen canvas still costs every frame
+  if (!drawn && !old) older(); if (drawn) ctx.clearRect(0, 0, vw, vh);
   else if (sky) { ctx.clearRect(0, 0, vw, vh); sky.render(t + held, { ...skyO, k }); } else { ctx.fillStyle = FLAT[i]; ctx.fillRect(0, 0, vw, vh); if (skyO.sun) { ctx.fillStyle = "#dd4420"; ctx.beginPath(); ctx.arc(skyO.sun.x, skyO.sun.y, skyO.sun.r, 0, 7); ctx.fill(); } }
-  if (film0 || drawn) return wipes(t); if (i === 1) life.run(ctx, t, F); else if (i === 2) life.river(ctx, t, F, (t - CH[2]) / (CH[3] - CH[2])); else life.ink(ctx, t, F, t);
+  if (drawn || !life) return wipes(t); if (i === 1) life.run(ctx, t, F); else if (i === 2) life.river(ctx, t, F, (t - CH[2]) / (CH[3] - CH[2])); else life.ink(ctx, t, F, t);
   life.paper(ctx); wipes(t);
 }
 function wipes(t) {
@@ -355,16 +380,20 @@ function frame(ms) {
   if (!paused && !document.hidden) { slow = dt > 0.04 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 50 && cap > 1) { cap -= 0.5; slow = 0; resize(); } } // a struggling laptop drops resolution, not frames; a steady 30 fps is a battery saver, not a struggle
 }
 requestAnimationFrame(frame);
-if (!RM) loadYT();
-window.__film = { life, F, music, draw, seek, reel, scenes, get cap() { return cap; } };
+if (!RM && music.on) setTimeout(loadYT, 4500);   // normally the record comes as soon as the first film is in, so it never holds the picture up; this is for lines where that takes long
+window.__film = { music, draw, seek, reel, scenes, get cap() { return cap; } };
 
-document.getElementById("snd").onclick = (e) => { setMusic(!music.on); if (e.detail) e.currentTarget.blur(); };
+// the browser's own answer on whether sound may start by itself: an audio context only runs unprompted where it may
+if (music.on) try { const a = new AudioContext(); (a.onstatechange = () => { if (a.state === "running") { a.close(); turnUp(); } })(); } catch {}
+// Otherwise the first press or key anywhere turns the music up, and does nothing else to the film or the music. Pause, Read as text and links keep to their own job.
+let fresh = false;
+const press = (e) => { if (!music.on || music.loud || music.refused || paused || e.target.closest?.("#pp,#read,a")) return; fresh = true; turnUp(); };
+addEventListener("pointerdown", (e) => { fresh = false; if (e.pointerType === "mouse") press(e); }, true);   // a finger only counts as a press once it lifts, so touch waits for the click
+addEventListener("click", press, true);
+addEventListener("keydown", (e) => { fresh = false; if (!e.metaKey && !e.ctrlKey && !e.altKey && !/^(Space|Tab|Escape|Shift|Arrow)/.test(e.code)) press(e); }, true);
+document.getElementById("snd").onclick = (e) => { if (!fresh) setMusic(!(music.on && music.loud)); if (e.detail) e.currentTarget.blur(); };
 document.getElementById("nxt").onclick = skip;
-// music starts on its own where the browser allows sound; where it refuses, the first press or key anywhere starts it, and after that a press on the film pauses
-const wantsMusic = () => !music.on && store("rd.film.music") !== "0" && !paused;
-addEventListener("click", (e) => { if (wantsMusic() && !film.contains(e.target) && !e.target.closest("#snd,#pp,#read,#close,a")) setMusic(true); }, true);
-addEventListener("keydown", (e) => { if (wantsMusic() && !e.metaKey && !e.ctrlKey && !e.altKey && $("#text").hidden && !/^(Space|Tab|Escape|Shift|Arrow)/.test(e.code) && !e.target.closest("#snd,#pp,#read")) setMusic(true); }, true);
-film.addEventListener("click", (e) => { if (e.target.closest("a,button")) return; wantsMusic() ? setMusic(true) : setPaused(!paused); });
+film.addEventListener("click", (e) => { if (!fresh && !e.target.closest("a,button")) setPaused(!paused); });
 addEventListener("keydown", (e) => {
   if (!$("#text").hidden) { if (e.key === "Escape") closeText(); return; }
   if (e.code === "Space" && !e.target.closest("a,button")) { e.preventDefault(); setPaused(!paused); }
@@ -377,7 +406,7 @@ let wasPaused = false;
 const openText = () => { wasPaused = paused; setPaused(true); $("#text").hidden = false; $("#close").focus(); };
 const closeText = () => { $("#text").hidden = true; if (!wasPaused && !RM) setPaused(false); $("#read").focus(); };
 $("#read").onclick = openText; $("#close").onclick = closeText;
-setInterval(() => !paused && mark(now()), 500);
+setInterval(() => { if (!paused) mark(now()); if (music.on && !music.loud && music.ready && !music.yt.isMuted() && music.yt.getPlayerState() === 1) { music.loud = true; showMusic(); } }, 500);   // sound turned on with the player's own button counts too
 
 // first frame paints shot 1 straight from HTML/CSS; the timeline starts on the frame after
 requestAnimationFrame(() => requestAnimationFrame(() => { build(0); setPaused(paused); }));
