@@ -203,7 +203,7 @@ body{font-family:var(--sans);color:#f4ecd8}
 
 <script type="module">
 import { createLife } from "./life.js";
-import { createReel } from "./reel.js";
+import { createReel, createStore } from "./reel.js";
 import { createScenes } from "./scenes.js";
 // either one missing or failing leaves the rest of the film playing
 const [F, S] = await Promise.all(["./figure.js", "./sky.js"].map((u) => Promise.race([import(u), new Promise((r) => setTimeout(r, 6000, null))]).catch((e) => (console.warn(u, e), null)))); // a stalled file costs its layer, never the page
@@ -325,7 +325,8 @@ const cv = $("#cv"), ctx = cv.getContext("2d"), sky = createSky($("#gl")), life 
 const PHRASES = ["p1", "p2", "p3", "p4"];                                         // reel/<name>.mp4; the first always opens
 // the title's drawn fight, always in this order: the wounds build from blow to blow
 const net = navigator.connection, Q = { dir: innerWidth < 641 || net?.saveData || (net && net.effectiveType !== "4g") ? "lite/" : "" };   // phones and slow lines get smaller files of the same films; any film that stalls switches to them too
-const reel = RM ? null : createReel($("#f3"), PHRASES, Q), scenes = RM ? null : createScenes($("#f4"), [null, "experience", "research", "contact"], 4, Q, () => reel.loading);
+const SCENES = [null, "experience", "research", "contact"], films = RM ? null : createStore(Q, [...PHRASES.slice(2).map((n) => "reel/" + n), ...SCENES.slice(1).map((n) => "scene/" + n)], () => !reel.loading && !scenes.loading);
+const reel = RM ? null : createReel($("#f3"), PHRASES, films), scenes = RM ? null : createScenes($("#f4"), SCENES, 4, films);
 let dpr = 1, sized = "", over = 0, last = 0, dirty = true, slow = 0, cap = 2;
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, cap); const key = [vw, vh, dpr].join(); dirty = true; if (key === sized) return; sized = key;
