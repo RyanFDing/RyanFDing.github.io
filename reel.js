@@ -45,5 +45,5 @@ export function createReel(box, names, store, first, done = () => {}) {   // fir
     e.addEventListener("error", () => { if (e.src && e.ext !== ".mp4") { store.broke(); fill(e, e.n); if (i === cur && on) play(e); } else if (e.src && ++bad < 6) setTimeout(() => { load(e, deal()); if (i === cur && on) play(e); }, 400 * bad); });   // a missing file is skipped, a dead network leaves the poster
   });
   if (v[0].error) v[0].dispatchEvent(new Event("error")); second();   // it may have failed before anyone was listening
-  return { log, get el() { return v[cur]; }, get loading() { return !v[1].src || v.some((e) => e.networkState === 2); }, run(want) { if (want === on && (!want || !v[cur].paused || v[cur].ended || performance.now() - tried < 1000)) return; on = want; tried = performance.now(); want ? play(v[cur]) : v[cur].pause(); } };
+  return { log, get el() { return v[cur]; }, get loading() { return !v[1].src || v.some((e) => e.networkState > 1); }, run(want) { if (want === on && (!want || !v[cur].paused || v[cur].ended || performance.now() - tried < 1000)) return; on = want; tried = performance.now(); want ? play(v[cur]) : v[cur].pause(); } };
 }
