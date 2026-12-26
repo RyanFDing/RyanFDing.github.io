@@ -7,7 +7,7 @@ export function createScenes(box, names, back = 0, store) {   // names[i] = scen
   v.forEach((e, i) => { if (!e) return; e.addEventListener("error", () => { if (e.ext === ".mp4") return drop(i); store.broke(); begun[i] = false; e.hidden ? store.want("scene/" + names[i]) : load(i); }); onStall(e, () => { if (e.hidden || e.src.includes("/lite/")) return; store.q.dir = "lite/"; e.src = store.path("scene/" + names[i]); }); });   // run() puts it back on the clock
   store.on((k) => { const i = names.findIndex((n) => n && k === "scene/" + n); if (i >= 0) load(i); }); let tried = 0;
   return { el: v, get loading() { return v.some((e) => e && !e.hidden && e.networkState === 2); }, has: (i) => !!v[i], run(i, t, playing) {
-    v.forEach((e, j) => { if (e && j !== i && !e.hidden) { e.pause(); e.hidden = true; if (begun[j] && !e.src.startsWith("blob:")) { e.removeAttribute("src"); e.load(); begun[j] = false; store.want("scene/" + names[j]); } } });   // a streamed film lets go of the line when it leaves the screen
+    v.forEach((e, j) => { if (e && j !== i && !e.hidden) { e.pause(); e.hidden = true; if (begun[j] && !e.src.startsWith("blob:")) { e.removeAttribute("src"); e.load(); begun[j] = false; } } });   // a streamed film lets go of the line when it leaves the screen
     const e = v[i]; box.hidden = !e; if (!e) return; if (box.dataset.s !== names[i]) box.dataset.s = names[i]; load(i); e.hidden = false; if (!e.readyState) return;
     const D = e.duration, want = t < D ? t : i === N ? back + ((t - D) % (D - back)) : D - 0.05;
     if (i === N && playing && e.ended) e.currentTime = back; else if (!e.seeking && Math.abs(e.currentTime - want) > 0.4 && !(i === N && playing && t > D)) e.currentTime = want;
