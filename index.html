@@ -223,21 +223,20 @@ const EXP = [
   ["Co-Founder", "Founder Square", "Sep 2026 – Present", "Co-founded a student-run builder community at Berkeley."],
   ["Software Engineer", "Dandelion Health Inc.", "Jun 2026 – Aug 2026"],
   ["AI Researcher", "University of California, Berkeley", "Jun 2024 – Present", "Tested multilingual LLMs on claim verification across 15 languages."],
-  ["Research Scholar", "Carnegie Mellon University", "Jun 2025 – Aug 2025"],
+  ["Research Scholar", "Carnegie Mellon University", "Jun 2025 – Aug 2025", "Ultimate Tic-Tac-Toe engine on the Bridges-2 supercomputer: 256 threads, pruning cut search time 14×."],
 ];
 const RES = [
   ["IEEE ICMI 2026", "First-author paper on multilingual claim verification and translation bias in LLMs."],
   ["NeurIPS 2024", "2nd Workshop on Attributing Model Behavior at Scale: accepted and presented."],
   ["NeurIPS", "Safe Generative AI Workshop: accepted."],
   ["SoCalNLP", "SoCalNLP Symposium: accepted."],
-  ["Open problems 2026", "10+ new records on 3 open math problems (self-published)"],
 ];
 const HON = [
   ["VEX Robotics", "16th of 100+ at Worlds · 3× Eastern PA skills champion"],
   ["The Leadership Award", "$11,600"], ["Pfizer OSA Scholar", "$12,000"], ["1st Place", "NJX & 1435 Capital Hackathon"],
   ["1600 SAT", "Perfect score"], ["4× AIME Qualifier", "MAA"], ["USACO Gold", "Competitive programming"], ["YC Startup School", "2026"],
 ];
-const LINK = { "Combucha": "https://combucha.app", "Founder Square": "https://foundersquare.org", "Open problems 2026": "https://github.com/RyanFDing/math-bounds-2026" };   // the addresses on the site this page replaces; shown in Read as text only
+const LINK = { "Combucha": "https://combucha.app", "Founder Square": "https://foundersquare.org" };   // the addresses on the site this page replaces; shown in Read as text only
 const more = (k) => LINK[k] ? `<br><a href="${LINK[k]}" target="_blank" rel="noopener">${LINK[k].slice(8)}</a>` : "";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 document.getElementById("tag").textContent = TAG.split(" · ")[0];   // the proof line under it carries Combucha and the research; Read as text keeps the whole line
